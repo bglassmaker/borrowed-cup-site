@@ -1,0 +1,105 @@
+@font-face {
+  font-family: Nunito;
+  src: url("fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #17292e;
+  --teal: #1f9e9a;
+  --deep-teal: #0f6f74;
+  --line: #d5dfe0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 500 1.125rem/1.6 Nunito, system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: clamp(1.5rem, 4.5vw, 4.5rem);
+}
+
+.logo { width: clamp(11rem, 20vw, 16rem); height: auto; }
+.intro { max-width: 34rem; margin-block: auto; }
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+p { margin: 0 0 1.25rem; text-wrap: pretty; }
+.status { margin: 0; }
+.status strong { color: var(--deep-teal); font-weight: 800; }
+
+.scene {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 2rem;
+  background: var(--teal);
+}
+
+/* Everything in the picture is sized in container units, so it scales as one. */
+.art {
+  position: relative;
+  width: min(100%, 40rem, 78vh);
+  aspect-ratio: 1 / 1.02;
+  container-type: inline-size;
+}
+
+/* Hides the part of the card below the bowl while it rises. */
+.pocket { position: absolute; inset: 0 0 14cqw; clip-path: inset(-50cqw -50cqw 0); }
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 19%;
+  width: 53%;
+  height: 81cqw;
+  padding: 4.5cqw 5cqw;
+  border-top: 1.2cqw solid var(--deep-teal);
+  background: #fff;
+  font-size: 3.1cqw;
+  line-height: 1.35;
+  transform: rotate(-5deg);
+  animation: rise .9s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+.card p { margin: 0; }
+.card .title { font-size: 7cqw; font-weight: 800; line-height: 1.1; }
+.card .facts { display: flex; gap: 4cqw; margin: 2cqw 0 1cqw; font-size: 2.6cqw; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.card li { padding: 1.25cqw 0; border-bottom: 1px solid var(--line); }
+.card b { font-weight: 800; }
+
+.cup { position: absolute; bottom: 0; left: 0; width: 100%; }
+
+@keyframes rise { from { transform: translateY(45%) rotate(0); } }
+
+@media (max-width: 48rem) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  main { gap: 2rem; }
+  .art { width: min(100%, 26rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+}
